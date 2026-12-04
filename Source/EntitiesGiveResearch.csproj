@@ -4,8 +4,8 @@
     <TargetFramework>net48</TargetFramework>
     <LangVersion>12</LangVersion>
     <Nullable>disable</Nullable>
-    <AssemblyName>EntityStudyResearch</AssemblyName>
-    <RootNamespace>ESR</RootNamespace>
+    <AssemblyName>EntitiesGiveResearch</AssemblyName>
+    <RootNamespace>EGR</RootNamespace>
     <Version>0.2.0</Version>
     <OutputPath>..\1.6\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

@@ -2,11 +2,13 @@
 
 ## 0.2.0 (2026-12-04)
 
+- Changed: renamed from Entity Study Research to Entities Give Research (new packageId `tctibbs.entitiesgiveresearch`; settings start fresh).
 - Added: the inspect pane of a studiable entity (and its holding platform) shows the research a study gives.
-- Added: the info card's Containment section has "Research from study" next to "Knowledge from study".
+- Added: the info card's Containment section has "Research from study" under "Knowledge gain from study".
 - Added: points past a project's cost go to the next project in the queue.
 - Added: the settings show what the rate gives a day, as a share of a researcher.
-- Changed: no more message about unused points; with no project, study gives knowledge only.
+- Changed: the settings' rate field sits on the right, in line with the checkboxes.
+- Changed: unused points are no longer a message; an opt-in letter (off by default) says so, and names its setting.
 - Changed: a project that can't be researched yet (missing bench, techprint or prerequisite) gets no points.
 - Changed: the "Research +N" mote starts above the knowledge mote, in a stronger blue.
 

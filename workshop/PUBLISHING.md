@@ -4,7 +4,7 @@ Nothing is published; the repo is private. Before the GitHub repo or a Workshop 
 
 ## Decide
 - [ ] **Licence.** None yet.
-- [ ] **Name and package id.** `tctibbs.entitystudyresearch` can't change after release.
+- [x] **Name and package id.** Entities Give Research, `tctibbs.entitiesgiveresearch` (renamed from Entity Study Research before release, 2026-12-04); can't change after release.
 
 ## Update
 - [ ] `About/About.xml`: drop "Private."; add `<url>` to the repo.
@@ -12,11 +12,11 @@ Nothing is published; the repo is private. Before the GitHub repo or a Workshop 
 - [ ] Translations: English only.
 
 ## Media
-- [x] `About/Preview.png`: 1280×720, from the study recording (2026-12-04).
-- [x] `docs/media`: hero GIF, motes, settings (2026-12-04, Hardcore SK, quick-test colony).
+- [x] `About/Preview.png`: 1280×720, from the 0.2 study recording (2026-12-04).
+- [x] `docs/media`: hero GIF, motes, inspect, info card, settings (0.2, 2026-12-04, Hardcore SK, quick-test colony).
 - [ ] Re-shoot `motes.jpg` and `study.gif` if the mote changes again.
 - [ ] Gallery: captioned 1600 px stills in `workshop/gallery/`.
 
 ## Workshop page
-- [ ] Paste `workshop/description.bbcode` after replacing `{MEDIA}` with `https://raw.githubusercontent.com/tctibbs/entity-study-research/main/docs/media` and `{REPO}` with the repo URL. Never imgur (blocked in the UK).
+- [ ] Paste `workshop/description.bbcode` after replacing `{MEDIA}` with `https://raw.githubusercontent.com/tctibbs/entities-give-research/main/docs/media` and `{REPO}` with the repo URL. Never imgur (blocked in the UK).
 - [ ] Tags: Mod, 1.6, Gameplay, Research (as available).

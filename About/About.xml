@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <packageId>tctibbs.entitystudyresearch</packageId>
-  <name>Entity Study Research</name>
+  <packageId>tctibbs.entitiesgiveresearch</packageId>
+  <name>Entities Give Research</name>
   <author>tctibbs</author>
   <description>Private.
 
-Studying Anomaly entities also advances your research project. Dark study still gets its knowledge.
+Studying Anomaly entities also advances your research. Dark study still gets its knowledge.
 
 - Each study adds knowledge × 25 research points to the current project (rate in the settings).
 - The inspect pane and info card show what a study session is worth.
-- Points past a project's cost go to the next queued project. With no project, study gives knowledge only.
+- Points past a project's cost go to the next queued project. With no project, study gives knowledge only (an opt-in letter says so).
 
-Any storyteller and difficulty. Safe to add or remove mid-save.</description>
+Any storyteller, difficulty and mod list. Safe to add or remove mid-save.</description>
   <supportedVersions>
     <li>1.6</li>
   </supportedVersions>

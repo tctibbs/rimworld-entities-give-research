@@ -5,13 +5,15 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace ESR
+namespace EGR
 {
     public class EsrSettings : ModSettings
     {
         public const float DefaultRate = 25f;
 
         public bool enabled = true;
+        /// <summary>Opt-in: a message when study points have no project to go to.</summary>
+        public bool warnUnused = false;
         /// <summary>Research points per point of Anomaly knowledge.</summary>
         public float rate = DefaultRate;
 
@@ -21,6 +23,7 @@ namespace ESR
         {
             Scribe_Values.Look(ref enabled, "enabled", true);
             Scribe_Values.Look(ref rate, "rate", DefaultRate);
+            Scribe_Values.Look(ref warnUnused, "warnUnused", false);
         }
     }
 
@@ -33,28 +36,31 @@ namespace ESR
         public EsrMod(ModContentPack content) : base(content)
         {
             Settings = GetSettings<EsrSettings>();
-            new Harmony("tctibbs.entitystudyresearch").PatchAll();
+            new Harmony("tctibbs.entitiesgiveresearch").PatchAll();
         }
 
-        public override string SettingsCategory() => "Entity Study Research";
+        public override string SettingsCategory() => "Entities Give Research";
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
             var l = new Listing_Standard();
             l.Begin(inRect.LeftPartPixels(Mathf.Min(inRect.width, 520f)));
-            l.CheckboxLabeled("ESR_Enabled".Translate(), ref Settings.enabled, "ESR_EnabledTip".Translate());
+            l.CheckboxLabeled("EGR_Enabled".Translate(), ref Settings.enabled, "EGR_EnabledTip".Translate());
             l.Gap(6f);
 
+            // Label left, a small field right-aligned with the checkboxes above and below.
             Rect row = l.GetRect(Text.LineHeight);
-            Widgets.TextFieldNumericLabeled(row, "ESR_Rate".Translate(), ref Settings.rate, ref rateBuffer, 0f, 1000f);
-            TooltipHandler.TipRegion(row, "ESR_RateTip".Translate(EsrSettings.DefaultRate.ToString("0")));
+            Widgets.Label(row, "EGR_Rate".Translate());
+            Widgets.TextFieldNumeric(row.RightPartPixels(64f), ref Settings.rate, ref rateBuffer, 0f, 1000f);
+            TooltipHandler.TipRegion(row, "EGR_RateTip".Translate(EsrSettings.DefaultRate.ToString("0")));
             Widgets.DrawHighlightIfMouseover(row);
 
             GUI.color = Color.gray;
-            l.Label("ESR_RateExample".Translate((2f * Settings.rate).ToString("0")));
-            // A typical entity: 2 knowledge a session, one session every 2 days; a researcher makes ~165 a day.
-            l.Label("ESR_RatePerDay".Translate(Settings.rate.ToString("0"), (Settings.rate / ResearcherPointsPerDay).ToStringPercent()));
+            // A typical entity: 2 knowledge a session, one session every 2 days; a researcher makes 165 a day.
+            l.Label("EGR_RatePerDay".Translate(Settings.rate.ToString("0"), (Settings.rate / ResearcherPointsPerDay).ToStringPercent()));
             GUI.color = Color.white;
+            l.Gap(6f);
+            l.CheckboxLabeled("EGR_WarnUnused".Translate(), ref Settings.warnUnused, "EGR_WarnUnusedTip".Translate());
             l.End();
         }
     }
@@ -74,12 +80,15 @@ namespace ESR
     /// <summary>
     /// StudyManager.StudyAnomaly is where every study interaction hands out Anomaly knowledge
     /// (after it has been added). The same amount, times the rate, goes to the current research project.
-    /// With no project, or one the colony can't research yet, the points go unused, silently.
+    /// With no project, or one the colony can't research yet, the points go unused
+    /// (a letter says so only if the player turned that on).
     /// </summary>
     [HarmonyPatch(typeof(StudyManager), nameof(StudyManager.StudyAnomaly))]
     static class StudyAnomaly_Postfix
     {
         const int MaxProjects = 5;
+        const int UnusedLetterInterval = GenDate.TicksPerDay;
+        static int lastUnusedLetterTick = -GenDate.TicksPerDay;
 
         static void Postfix(Thing studiedThing, Pawn studier, float knowledgeAmount)
         {
@@ -89,18 +98,20 @@ namespace ESR
 
                 float left = knowledgeAmount * EsrMod.Settings.rate;
                 float used = 0f;
+                ResearchProjectDef blocked = null;
                 ResearchManager research = Find.ResearchManager;
 
                 // Points past a project's cost carry into the next queued project.
                 for (int i = 0; i < MaxProjects && left >= 0.01f; i++)
                 {
                     ResearchProjectDef project = research.GetProject();
-                    if (project == null || !project.CanStartNow) break;
+                    if (project == null) break;
+                    if (!project.CanStartNow) { blocked = project; break; }
 
                     float before = research.GetProgress(project);
                     research.AddProgress(project, left, studier);
                     float gained = research.GetProgress(project) - before;
-                    if (gained <= 0f) break; // another mod refused it
+                    if (gained <= 0f) { blocked = project; break; } // another mod refused it
                     used += gained;
                     left -= gained;
                 }
@@ -109,13 +120,26 @@ namespace ESR
                 if (used >= 0.5f && shown?.Map != null)
                 {
                     // Vanilla's knowledge mote starts at DrawPos; start ours above it so they don't overlap.
-                    MoteMaker.ThrowText(shown.DrawPos + new Vector3(0f, 0f, 0.55f), shown.Map, "ESR_Mote".Translate(used.ToString("0")), StudyResearch.MoteColor, 3f);
+                    MoteMaker.ThrowText(shown.DrawPos + new Vector3(0f, 0f, 0.55f), shown.Map, "EGR_Mote".Translate(used.ToString("0")), StudyResearch.MoteColor, 3f);
                 }
+                if (left >= 0.5f && EsrMod.Settings.warnUnused) ReportUnused(left, blocked, studiedThing, shown);
             }
             catch (Exception e)
             {
-                Log.ErrorOnce("[Entity Study Research] " + e, 0x45535231);
+                Log.ErrorOnce("[Entities Give Research] " + e, 0x45535231);
             }
+        }
+
+        static void ReportUnused(float points, ResearchProjectDef blocked, Thing studied, Thing shown)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now - lastUnusedLetterTick < UnusedLetterInterval && now >= lastUnusedLetterTick) return;
+            lastUnusedLetterTick = now;
+            string reason = blocked == null
+                ? "EGR_NoProject".Translate()
+                : "EGR_CantResearch".Translate(blocked.LabelCap);
+            string text = "EGR_UnusedText".Translate(points.ToString("0"), studied.LabelShort, reason);
+            Find.LetterStack.ReceiveLetter("EGR_UnusedLabel".Translate(), text, LetterDefOf.NegativeEvent, shown != null ? new LookTargets(shown) : LookTargets.Invalid);
         }
     }
 
@@ -130,11 +154,11 @@ namespace ESR
                 if (__result.NullOrEmpty() || !EsrMod.Settings.Active) return;
                 CompStudiable comp = thing.TryGetComp<CompStudiable>();
                 if (!StudyResearch.GivesKnowledge(comp)) return;
-                __result += "\n" + "ESR_Inspect".Translate(StudyResearch.PointsPerSession(comp).ToString("0"));
+                __result += "\n" + "EGR_Inspect".Translate(StudyResearch.PointsPerSession(comp).ToString("0"));
             }
             catch (Exception e)
             {
-                Log.ErrorOnce("[Entity Study Research] " + e, 0x45535232);
+                Log.ErrorOnce("[Entities Give Research] " + e, 0x45535232);
             }
         }
     }
@@ -154,9 +178,9 @@ namespace ESR
             }
             if (knowledgeShown && EsrMod.Settings.Active && StudyResearch.GivesKnowledge(__instance))
             {
-                yield return new StatDrawEntry(StatCategoryDefOf.Containment, "ESR_Stat".Translate(),
-                    "ESR_StatValue".Translate(StudyResearch.PointsPerSession(__instance).ToString("0")),
-                    "ESR_StatDesc".Translate(EsrMod.Settings.rate.ToString("0.#")), 2549, overridesHideStats: true);
+                yield return new StatDrawEntry(StatCategoryDefOf.Containment, "EGR_Stat".Translate(),
+                    "EGR_StatValue".Translate(StudyResearch.PointsPerSession(__instance).ToString("0")),
+                    "EGR_StatDesc".Translate(EsrMod.Settings.rate.ToString("0.#")), 2549, overridesHideStats: true);
             }
         }
     }
