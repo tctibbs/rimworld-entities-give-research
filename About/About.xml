@@ -3,7 +3,15 @@
   <packageId>tctibbs.entitystudyresearch</packageId>
   <name>Entity Study Research</name>
   <author>tctibbs</author>
-  <description>Private. Studying Anomaly entities also advances the current research project: knowledge gained × a rate (25 by default). Dark study still gets its knowledge.</description>
+  <description>Private.
+
+Studying Anomaly entities also advances your research project. Dark study still gets its knowledge.
+
+- Each study adds knowledge × 25 research points to the current project (rate in the settings).
+- The inspect pane and info card show what a study session is worth.
+- Points past a project's cost go to the next queued project. With no project, study gives knowledge only.
+
+Any storyteller and difficulty. Safe to add or remove mid-save.</description>
   <supportedVersions>
     <li>1.6</li>
   </supportedVersions>
@@ -16,5 +24,6 @@
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
   </loadAfter>
 </ModMetaData>

@@ -19,4 +19,4 @@ Default: **25 research points per point of knowledge.**
 
 Studying pays more per hour than researching, but the 2-day cooldown caps it by how many entities you dare to hold. It helps; it doesn't replace researchers.
 
-Points go straight to the project: no difficulty, research speed or tech-level factors. Containment strength, an electroharvester and study efficiency change the knowledge, so they change the points too.
+Points go straight to the project: no difficulty, research speed or tech-level factors. They only go to a project the colony could research now (bench, techprints, prerequisites), so study can't skip a tech level's requirements. Containment strength, an electroharvester and study efficiency change the knowledge, so they change the points too.

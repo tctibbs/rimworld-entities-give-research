@@ -9,5 +9,5 @@ Needs the .NET 8 SDK. References the game and Harmony in place.
 
 | File | Holds |
 |---|---|
-| `Source/Mod.cs` | Settings, and a Harmony postfix on `StudyManager.StudyAnomaly` (every study's knowledge passes there) |
+| `Source/Mod.cs` | Settings; Harmony postfixes on `StudyManager.StudyAnomaly` (every study's knowledge passes there), `CompStudiable.GetInspectStringExtraFor` (inspect line) and `CompStudiable.SpecialDisplayStats` (info card) |
 | `Languages/English/Keyed` | Texts |

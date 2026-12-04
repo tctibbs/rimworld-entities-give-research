@@ -6,7 +6,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>EntityStudyResearch</AssemblyName>
     <RootNamespace>ESR</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <OutputPath>..\1.6\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>none</DebugType>
