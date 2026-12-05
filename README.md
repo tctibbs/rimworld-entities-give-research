@@ -33,7 +33,7 @@ It helps; it doesn't replace researchers. The rate is yours to set. [Why 10](doc
 ![Mod settings: on/off, rate, per-day effect, unused-points letter](docs/media/settings.jpg)
 
 ### Know when points go unused
-With no project, or one you can't research yet, study gives knowledge only. Turn on the letter in the settings to hear about it.
+With no project, or one none of your benches can research yet (a missing research terminal counts), study gives knowledge only. Turn on the letter in the settings to hear about it.
 
 ![Study research unused letter](docs/media/letter.jpg)
 

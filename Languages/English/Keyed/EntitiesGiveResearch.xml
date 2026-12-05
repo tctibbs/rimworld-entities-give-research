@@ -10,6 +10,7 @@
   <EGR_UnusedLabel>Study research unused</EGR_UnusedLabel>
   <EGR_UnusedText>{0} research points from studying the {1} went unused. {2}\n\nTurn this letter off in the mod settings (Entities Give Research).</EGR_UnusedText>
   <EGR_NoProject>No research project is selected.</EGR_NoProject>
+  <EGR_NoBench>None of your research benches can research {0}: it needs a {1}.</EGR_NoBench>
   <EGR_CantResearch>{0} can't be researched yet.</EGR_CantResearch>
   <EGR_Mote>Research +{0}</EGR_Mote>
   <EGR_Inspect>Research per study: {0}</EGR_Inspect>

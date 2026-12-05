@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3 (2026-12-05)
+
+- Fixed: study points went to a project none of your benches could research, such as one needing a research terminal you don't have. The research tab lets you pick it, but researchers can't work on it; study no longer can either. The opt-in letter names what's missing.
+
 ## 0.2.2 (2026-12-05)
 
 - Changed: the default rate is 10 research points per knowledge (was 20). A rate you set yourself stays.

@@ -75,6 +75,30 @@ namespace EGR
 
         public static bool GivesKnowledge(CompStudiable comp)
             => comp != null && comp.KnowledgeCategory != null && comp.AnomalyKnowledge > 0f;
+
+        /// <summary>
+        /// The test researchers face: one of the colony's benches, with its linked facilities, can research it.
+        /// CanStartNow (what the research tab checks) ignores facilities such as the research terminal.
+        /// Power is ignored, so an outage doesn't waste points.
+        /// </summary>
+        public static bool ResearchableAtABench(ResearchProjectDef project)
+        {
+            foreach (Map map in Find.Maps)
+                foreach (Building b in map.listerBuildings.allBuildingsColonist)
+                    if (b is Building_ResearchBench bench && project.CanBeResearchedAt(bench, true)) return true;
+            return false;
+        }
+
+        /// <summary>What a bench needs for this project: the bench itself and its facilities, as labels.</summary>
+        public static string Needs(ResearchProjectDef project)
+        {
+            var needs = new List<string>();
+            if (project.requiredResearchBuilding != null) needs.Add(project.requiredResearchBuilding.label);
+            if (project.requiredResearchFacilities != null)
+                foreach (ThingDef f in project.requiredResearchFacilities) needs.Add(f.label);
+            if (needs.Count == 0) needs.Add(ThingDefOf.SimpleResearchBench.label);
+            return needs.ToCommaList(true);
+        }
     }
 
     /// <summary>
@@ -99,6 +123,7 @@ namespace EGR
                 float left = knowledgeAmount * EsrMod.Settings.rate;
                 float used = 0f;
                 ResearchProjectDef blocked = null;
+                bool noBench = false;
                 ResearchManager research = Find.ResearchManager;
 
                 // Points past a project's cost carry into the next queued project.
@@ -107,6 +132,7 @@ namespace EGR
                     ResearchProjectDef project = research.GetProject();
                     if (project == null) break;
                     if (!project.CanStartNow) { blocked = project; break; }
+                    if (!StudyResearch.ResearchableAtABench(project)) { blocked = project; noBench = true; break; }
 
                     float before = research.GetProgress(project);
                     research.AddProgress(project, left, studier);
@@ -122,7 +148,7 @@ namespace EGR
                     // Vanilla's knowledge mote starts at DrawPos; start ours above it so they don't overlap.
                     MoteMaker.ThrowText(shown.DrawPos + new Vector3(0f, 0f, 0.55f), shown.Map, "EGR_Mote".Translate(used.ToString("0")), StudyResearch.MoteColor, 3f);
                 }
-                if (left >= 0.5f && EsrMod.Settings.warnUnused) ReportUnused(left, blocked, studiedThing, shown);
+                if (left >= 0.5f && EsrMod.Settings.warnUnused) ReportUnused(left, blocked, noBench, studiedThing, shown);
             }
             catch (Exception e)
             {
@@ -130,13 +156,13 @@ namespace EGR
             }
         }
 
-        static void ReportUnused(float points, ResearchProjectDef blocked, Thing studied, Thing shown)
+        static void ReportUnused(float points, ResearchProjectDef blocked, bool noBench, Thing studied, Thing shown)
         {
             int now = Find.TickManager.TicksGame;
             if (now - lastUnusedLetterTick < UnusedLetterInterval && now >= lastUnusedLetterTick) return;
             lastUnusedLetterTick = now;
-            string reason = blocked == null
-                ? "EGR_NoProject".Translate()
+            string reason = blocked == null ? "EGR_NoProject".Translate()
+                : noBench ? "EGR_NoBench".Translate(blocked.LabelCap, StudyResearch.Needs(blocked))
                 : "EGR_CantResearch".Translate(blocked.LabelCap);
             string text = "EGR_UnusedText".Translate(points.ToString("0"), studied.LabelShort, reason);
             Find.LetterStack.ReceiveLetter("EGR_UnusedLabel".Translate(), text, LetterDefOf.NegativeEvent, shown != null ? new LookTargets(shown) : LookTargets.Invalid);
