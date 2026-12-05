@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (2026-12-05)
+
+- Changed: the default rate is 10 research points per knowledge (was 20). A rate you set yourself stays.
+
 ## 0.2.1 (2026-12-05)
 
 - Changed: the default rate is 20 research points per knowledge (was 25). A rate you set yourself stays.

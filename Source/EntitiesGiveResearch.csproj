@@ -6,7 +6,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>EntitiesGiveResearch</AssemblyName>
     <RootNamespace>EGR</RootNamespace>
-    <Version>0.2.1</Version>
+    <Version>0.2.2</Version>
     <OutputPath>..\1.6\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>none</DebugType>
