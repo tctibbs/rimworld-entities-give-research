@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-05)
+
+- Changed: the default rate is 20 research points per knowledge (was 25). A rate you set yourself stays.
+
 ## 0.2.0 (2026-12-04)
 
 - Changed: renamed from Entity Study Research to Entities Give Research (new packageId `tctibbs.entitiesgiveresearch`; settings start fresh).

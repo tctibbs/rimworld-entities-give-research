@@ -14,7 +14,7 @@ Nothing is published; the repo is private. Before the GitHub repo or a Workshop 
 ## Media
 - [x] `About/Preview.png`: 1280×720, from the 0.2 study recording (2026-12-04).
 - [x] `docs/media`: hero GIF, motes, inspect, info card, settings (0.2, 2026-12-04, Hardcore SK, quick-test colony).
-- [ ] Re-shoot `motes.jpg` and `study.gif` if the mote changes again.
+- [ ] Re-shoot `motes.jpg`, `study.gif`, `inspect.jpg`, `info-card.jpg`, `settings.jpg` and `Preview.png` at the default rate 20 (shot at 25).
 - [ ] Gallery: captioned 1600 px stills in `workshop/gallery/`.
 
 ## Workshop page

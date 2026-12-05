@@ -9,7 +9,7 @@ namespace EGR
 {
     public class EsrSettings : ModSettings
     {
-        public const float DefaultRate = 25f;
+        public const float DefaultRate = 20f;
 
         public bool enabled = true;
         /// <summary>Opt-in: a message when study points have no project to go to.</summary>

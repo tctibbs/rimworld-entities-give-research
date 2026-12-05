@@ -9,7 +9,7 @@ Time in the containment room is no longer time away from research: every study s
 ## Features
 
 ### Study gives research
-Each study adds knowledge × 25 research points to the current project, shown above the entity. Points past a project's cost go to the next project in your queue.
+Each study adds knowledge × 20 research points to the current project, shown above the entity. Points past a project's cost go to the next project in your queue.
 
 ![Basic +0.45 and Research +11 rise from a studied gorehulk](docs/media/motes.jpg)
 
@@ -22,13 +22,13 @@ The inspect pane and the info card show the research a session gives.
 
 ### Fair by default
 
-| At 25 per knowledge | Research |
+| At 20 per knowledge | Research |
 |---|---|
-| One study session (2 knowledge) | 50 points |
-| One held entity, per day | 25: 15% of a researcher |
-| Four held entities, per day | 100: 60% of a researcher |
+| One study session (2 knowledge) | 40 points |
+| One held entity, per day | 20: 12% of a researcher |
+| Four held entities, per day | 80: 48% of a researcher |
 
-It helps; it doesn't replace researchers. The rate is yours to set. [Why 25](docs/balance.md).
+It helps; it doesn't replace researchers. The rate is yours to set. [Why 20](docs/balance.md).
 
 ![Mod settings: on/off, rate, per-day effect, unused-points letter](docs/media/settings.jpg)
 
