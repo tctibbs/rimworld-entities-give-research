@@ -3,7 +3,7 @@
 Nothing is published; the repo is private. Before the GitHub repo or a Workshop page goes public:
 
 ## Decide
-- [ ] **Licence.** None yet.
+- [x] **Licence.** MIT (2026-12-05).
 - [x] **Name and package id.** Entities Give Research, `tctibbs.entitiesgiveresearch` (renamed from Entity Study Research before release, 2026-12-04); can't change after release.
 
 ## Update

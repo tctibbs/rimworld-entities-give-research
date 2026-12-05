@@ -51,4 +51,4 @@ Anomaly (DLC) and [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?
 
 Subscribe on the Steam Workshop (not published yet).
 
-[Balance](docs/balance.md) · [Developing](docs/DEVELOPING.md) · [Changelog](CHANGELOG.md)
+[Balance](docs/balance.md) · [Developing](docs/DEVELOPING.md) · [Changelog](CHANGELOG.md) · [Licence (MIT)](LICENSE)
