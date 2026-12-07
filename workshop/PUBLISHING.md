@@ -12,10 +12,9 @@ Nothing is published; the repo is private. Before the GitHub repo or a Workshop 
 - [ ] Translations: English only.
 
 ## Media
-- [x] `About/Preview.png`: 1280×720, from the 0.2 study recording (2026-12-04).
-- [x] `docs/media`: hero GIF, motes, inspect, info card, settings (0.2, 2026-12-04, Hardcore SK, quick-test colony).
-- [ ] Re-shoot `motes.jpg`, `study.gif`, `inspect.jpg`, `info-card.jpg`, `settings.jpg` and `Preview.png` at the default rate 10 (shot at 25).
-- [ ] Gallery: captioned 1600 px stills in `workshop/gallery/`.
+- [x] `About/Preview.png`: 1280×720, Site-Omega cell 1, rate 10 (2026-12-07).
+- [x] `docs/media`: containment-log hero, study pulses, inspect, info card, settings, letter (rate 10, 2026-12-07, Hardcore SK, Site-Omega colony).
+- [x] Gallery: captioned 1600×900 stills in `workshop/gallery/` (upload in file order).
 
 ## Workshop page
 - [ ] Paste `workshop/description.bbcode` after replacing `{MEDIA}` with `https://raw.githubusercontent.com/tctibbs/entities-give-research/main/docs/media` and `{REPO}` with the repo URL. Never imgur (blocked in the UK).

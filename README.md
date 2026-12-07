@@ -4,21 +4,21 @@
 
 Time in the containment room is no longer time away from research: every study session pushes the current project forward, and dark study still gets its knowledge.
 
-![A colonist studies a gorehulk: knowledge and research both go up](docs/media/study.gif)
+![Site-Omega containment log: Kade studies a sightstealer and the research project finishes](docs/media/containment-log.gif)
 
 ## Features
 
 ### Study gives research
 Each study adds knowledge × 10 research points to the current project, shown above the entity. Points past a project's cost go to the next project in your queue.
 
-![Basic +0.45 and Research +11 rise from a studied gorehulk](docs/media/motes.jpg)
+![Basic +0.57 and Research +6 rise from a studied sightstealer](docs/media/study-pulses.gif)
 
 ### See what a study is worth
 The inspect pane and the info card show the research a session gives.
 
-![Research per study on the holding platform's inspect pane](docs/media/inspect.jpg)
+![Research per study on the holding platform's inspect pane](docs/media/inspect.png)
 
-![Research from study on the info card](docs/media/info-card.jpg)
+![Research from study on the info card](docs/media/info-card.png)
 
 ### Fair by default
 
@@ -30,12 +30,12 @@ The inspect pane and the info card show the research a session gives.
 
 It helps; it doesn't replace researchers. The rate is yours to set. [Why 10](docs/balance.md).
 
-![Mod settings: on/off, rate, per-day effect, unused-points letter](docs/media/settings.jpg)
+![Mod settings: on/off, rate, per-day effect, unused-points letter](docs/media/settings.png)
 
 ### Know when points go unused
 With no project, or one none of your benches can research yet (a missing research terminal counts), study gives knowledge only. Turn on the letter in the settings to hear about it.
 
-![Study research unused letter](docs/media/letter.jpg)
+![Study research unused letter](docs/media/letter.png)
 
 ## Compatibility
 
