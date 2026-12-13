@@ -30,7 +30,7 @@ You can add or remove it in the middle of a save.
 Entities from other mods work too, as long as you study them the normal way. With a research queue mod, leftover points go to the next project in the queue.
 
 Tested with:
-- [Research Tree](https://steamcommunity.com/sharedfiles/filedetails/?id=1266570759)
+- [Research Tree](https://steamcommunity.com/sharedfiles/filedetails/?id=3030499331)
 - Hardcore SK
 
 ## Requires
