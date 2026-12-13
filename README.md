@@ -14,7 +14,7 @@ Click the holding platform to see how many points a study session adds. It's on 
 ![The holding platform shows the research from a study session](docs/media/inspect.jpg)
 
 ### Pick how many points you get
-A typical entity gives 10 points a day. If that's too much or too little, change it in the settings.
+If a study gives too much or too little, change it in the settings.
 
 ![The settings](docs/media/settings.jpg)
 

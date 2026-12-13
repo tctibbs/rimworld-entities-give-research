@@ -4,7 +4,6 @@
   <EGR_EnabledTip>Studying an Anomaly entity or object also adds points to your current research project. You still get the same Anomaly knowledge.</EGR_EnabledTip>
   <EGR_Rate>Research points per knowledge</EGR_Rate>
   <EGR_RateTip>Research points added to the current project for each point of Anomaly knowledge a study gives.\n\nA study session gives 1 to 4 knowledge. Default {0}.</EGR_RateTip>
-  <EGR_RatePerDay>A typical entity gives {0} points a day.</EGR_RatePerDay>
   <EGR_WarnUnused>Letter when study points are lost</EGR_WarnUnused>
   <EGR_WarnUnusedTip>Sends a letter, at most once a day, when you haven't picked a project or none of your benches can research it. Off by default.</EGR_WarnUnusedTip>
   <EGR_UnusedLabel>Study points lost</EGR_UnusedLabel>

@@ -54,10 +54,6 @@ namespace EntitiesGiveResearch
             TooltipHandler.TipRegion(row, "EGR_RateTip".Translate(EgrSettings.DefaultRate.ToString("0")));
             Widgets.DrawHighlightIfMouseover(row);
 
-            GUI.color = Color.gray;
-            // A typical entity: 2 knowledge a session, one session every 2 days.
-            l.Label("EGR_RatePerDay".Translate(Settings.rate.ToString("0.#")));
-            GUI.color = Color.white;
             l.Gap(6f);
             l.CheckboxLabeled("EGR_WarnUnused".Translate(), ref Settings.warnUnused, "EGR_WarnUnusedTip".Translate());
             l.End();
