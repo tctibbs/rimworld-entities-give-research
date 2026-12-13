@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <EGR_Enabled>Studying entities gives research</EGR_Enabled>
-  <EGR_EnabledTip>Each study of an Anomaly entity or object also advances the current research project. Anomaly knowledge is gained as usual.</EGR_EnabledTip>
+  <EGR_EnabledTip>Studying an Anomaly entity or object also adds points to your current research project. You still get the same Anomaly knowledge.</EGR_EnabledTip>
   <EGR_Rate>Research points per knowledge</EGR_Rate>
-  <EGR_RateTip>Research points added to the current project for each point of Anomaly knowledge a study gives.\n\nA researcher makes 165 points a day, and a study session gives 1 to 4 knowledge. Default {0}.</EGR_RateTip>
-  <EGR_RatePerDay>One held entity gives {0} a day: {1} of a researcher.</EGR_RatePerDay>
-  <EGR_WarnUnused>Letter when study research goes unused</EGR_WarnUnused>
-  <EGR_WarnUnusedTip>Send a letter (at most once a day) when study research has nowhere to go: no project is selected, or the colony can't research it yet. Off by default.</EGR_WarnUnusedTip>
-  <EGR_UnusedLabel>Study research unused</EGR_UnusedLabel>
-  <EGR_UnusedText>{0} research points from studying the {1} went unused. {2}\n\nTurn this letter off in the mod settings (Entities Give Research).</EGR_UnusedText>
+  <EGR_RateTip>Research points added to the current project for each point of Anomaly knowledge a study gives.\n\nA study session gives 1 to 4 knowledge. Default {0}.</EGR_RateTip>
+  <EGR_RatePerDay>A typical entity gives {0} points a day.</EGR_RatePerDay>
+  <EGR_WarnUnused>Letter when study points are lost</EGR_WarnUnused>
+  <EGR_WarnUnusedTip>Sends a letter, at most once a day, when you haven't picked a project or none of your benches can research it. Off by default.</EGR_WarnUnusedTip>
+  <EGR_UnusedLabel>Study points lost</EGR_UnusedLabel>
+  <EGR_UnusedText>The research points from studying the {0} were lost. {1}\n\nTurn this letter off in the mod settings (Entities Give Research).</EGR_UnusedText>
   <EGR_NoProject>No research project is selected.</EGR_NoProject>
-  <EGR_NoBench>None of your research benches can research {0}: it needs a {1}.</EGR_NoBench>
+  <EGR_NoBench>None of your research benches can research {0}. It needs a working {1}.</EGR_NoBench>
   <EGR_CantResearch>{0} can't be researched yet.</EGR_CantResearch>
   <EGR_Mote>Research +{0}</EGR_Mote>
-  <EGR_Inspect>Research per study: {0}</EGR_Inspect>
+  <EGR_Inspect>Research from a study session: {0}</EGR_Inspect>
   <EGR_Stat>Research from study</EGR_Stat>
   <EGR_StatValue>{0} per session</EGR_StatValue>
   <EGR_StatDesc>Research points a study session adds to the current project: knowledge × {0}.\n\nThe studier's study efficiency changes it further.</EGR_StatDesc>

@@ -1,21 +1,14 @@
-# Publishing checklist
+# Publishing
 
-Nothing is published; the repo is private. Before the GitHub repo or a Workshop page goes public:
+1. Build the DLL, see [Developing](../docs/DEVELOPING.md).
+2. Push everything and make the GitHub repo public. The Workshop page loads its images from it, and the mod links to it.
+3. If the repo is linked or copied into the game's `Mods` folder, remove that first: the game only loads one copy of a mod. Then make a folder in `Mods` and copy only `About`, `1.6`, `Languages` and `LICENSE` into it. The game uploads everything in the folder, so don't upload the repo itself: its `.git` would go with it.
+4. Turn on dev mode. In the mod list, pick the mod and choose Advanced... > Upload to Steam Workshop.
+5. The upload creates `About/PublishedFileId.txt`. Copy it back to the repo and commit it, or you won't be able to update the mod later.
+6. On the mod's Workshop page, paste `description.bbcode` in as the description. Replace `{MEDIA}` with `https://raw.githubusercontent.com/tctibbs/rimworld-entities-give-research/main/docs/media`.
+7. Add the images from `gallery/` in order, and set Harmony and the Anomaly DLC as required.
+8. Set the page's visibility to Public.
+9. Add a link to the Workshop page at the top of the README.
+10. Make a GitHub release with the same version and change note, and attach a zip of the folder you uploaded.
 
-## Decide
-- [x] **Licence.** MIT (2026-12-05).
-- [x] **Name and package id.** Entities Give Research, `tctibbs.entitiesgiveresearch` (renamed from Entity Study Research before release, 2026-12-04); can't change after release.
-
-## Update
-- [ ] `About/About.xml`: drop "Private."; add `<url>` to the repo.
-- [ ] Test once on plain 1.6 + Anomaly (no Hardcore SK) and note the result in the README.
-- [ ] Translations: English only.
-
-## Media
-- [x] `About/Preview.png`: 1280×720, Site-Omega cell 1, rate 10 (2026-12-07).
-- [x] `docs/media`: containment-log hero, study pulses, inspect, info card, settings, letter (rate 10, 2026-12-07, Hardcore SK, Site-Omega colony).
-- [x] Gallery: captioned 1600×900 stills in `workshop/gallery/` (upload in file order).
-
-## Workshop page
-- [ ] Paste `workshop/description.bbcode` after replacing `{MEDIA}` with `https://raw.githubusercontent.com/tctibbs/entities-give-research/main/docs/media` and `{REPO}` with the repo URL. Never imgur (blocked in the UK).
-- [ ] Tags: Mod, 1.6, Gameplay, Research (as available).
+Once it's published, the package id `tctibbs.entitiesgiveresearch` can't be changed.

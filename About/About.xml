@@ -3,20 +3,27 @@
   <packageId>tctibbs.entitiesgiveresearch</packageId>
   <name>Entities Give Research</name>
   <author>tctibbs</author>
-  <description>Private.
+  <modVersion>1.0.0</modVersion>
+  <url>https://github.com/tctibbs/rimworld-entities-give-research</url>
+  <description>Studying Anomaly entities also moves your research forward.
 
-Studying Anomaly entities also advances your research. Dark study still gets its knowledge.
+- Every study adds points to the project you're researching. You still get the same Anomaly knowledge.
+- Click the holding platform to see how many points a study session adds.
+- A typical entity gives 10 points a day. You can change it in the settings.
 
-- Each study adds knowledge × 10 research points to the current project (rate in the settings).
-- The inspect pane and info card show what a study session is worth.
-- Points past a project's cost go to the next queued project. With no project, study gives knowledge only (an opt-in letter says so).
+If you haven't picked a project, the points are lost. There's a letter for that in the settings.
 
-Any storyteller, difficulty and mod list. Safe to add or remove mid-save.</description>
+You can add or remove it in the middle of a save.</description>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
   </supportedVersions>
   <modDependencies>
+    <li>
+      <packageId>Ludeon.RimWorld.Anomaly</packageId>
+      <displayName>Anomaly</displayName>
+      <steamWorkshopUrl>https://store.steampowered.com/app/2380740</steamWorkshopUrl>
+    </li>
     <li>
       <packageId>brrainz.harmony</packageId>
       <displayName>Harmony</displayName>

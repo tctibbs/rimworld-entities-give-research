@@ -5,14 +5,14 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace EGR
+namespace EntitiesGiveResearch
 {
-    public class EsrSettings : ModSettings
+    public class EgrSettings : ModSettings
     {
         public const float DefaultRate = 10f;
 
         public bool enabled = true;
-        /// <summary>Opt-in: a message when study points have no project to go to.</summary>
+        /// <summary>Opt-in: a letter when study points have no project to go to.</summary>
         public bool warnUnused = false;
         /// <summary>Research points per point of Anomaly knowledge.</summary>
         public float rate = DefaultRate;
@@ -27,15 +27,14 @@ namespace EGR
         }
     }
 
-    public class EsrMod : Mod
+    public class EgrMod : Mod
     {
-        public static EsrSettings Settings;
-        const float ResearcherPointsPerDay = 165f;
+        public static EgrSettings Settings;
         string rateBuffer;
 
-        public EsrMod(ModContentPack content) : base(content)
+        public EgrMod(ModContentPack content) : base(content)
         {
-            Settings = GetSettings<EsrSettings>();
+            Settings = GetSettings<EgrSettings>();
             new Harmony("tctibbs.entitiesgiveresearch").PatchAll();
         }
 
@@ -52,12 +51,12 @@ namespace EGR
             Rect row = l.GetRect(Text.LineHeight);
             Widgets.Label(row, "EGR_Rate".Translate());
             Widgets.TextFieldNumeric(row.RightPartPixels(64f), ref Settings.rate, ref rateBuffer, 0f, 1000f);
-            TooltipHandler.TipRegion(row, "EGR_RateTip".Translate(EsrSettings.DefaultRate.ToString("0")));
+            TooltipHandler.TipRegion(row, "EGR_RateTip".Translate(EgrSettings.DefaultRate.ToString("0")));
             Widgets.DrawHighlightIfMouseover(row);
 
             GUI.color = Color.gray;
-            // A typical entity: 2 knowledge a session, one session every 2 days; a researcher makes 165 a day.
-            l.Label("EGR_RatePerDay".Translate(Settings.rate.ToString("0"), (Settings.rate / ResearcherPointsPerDay).ToStringPercent()));
+            // A typical entity: 2 knowledge a session, one session every 2 days.
+            l.Label("EGR_RatePerDay".Translate(Settings.rate.ToString("0.#")));
             GUI.color = Color.white;
             l.Gap(6f);
             l.CheckboxLabeled("EGR_WarnUnused".Translate(), ref Settings.warnUnused, "EGR_WarnUnusedTip".Translate());
@@ -67,27 +66,17 @@ namespace EGR
 
     static class StudyResearch
     {
-        public static readonly Color MoteColor = new Color(0.45f, 0.78f, 1f);
+        public static readonly Color MoteColor = new Color(0.72f, 0.94f, 1f);
 
         /// <summary>Research points one study session of this thing gives (before the studier's own study efficiency).</summary>
         public static float PointsPerSession(CompStudiable comp)
-            => comp.AdjustedAnomalyKnowledgePerStudy * 5f * EsrMod.Settings.rate;
+            => comp.AdjustedAnomalyKnowledgePerStudy * 5f * EgrMod.Settings.rate;
+
+        /// <summary>Whole points, or one decimal when a low rate gives less than one.</summary>
+        public static string Show(float points) => points.ToString(points < 1f ? "0.#" : "0");
 
         public static bool GivesKnowledge(CompStudiable comp)
             => comp != null && comp.KnowledgeCategory != null && comp.AnomalyKnowledge > 0f;
-
-        /// <summary>
-        /// The test researchers face: one of the colony's benches, with its linked facilities, can research it.
-        /// CanStartNow (what the research tab checks) ignores facilities such as the research terminal.
-        /// Power is ignored, so an outage doesn't waste points.
-        /// </summary>
-        public static bool ResearchableAtABench(ResearchProjectDef project)
-        {
-            foreach (Map map in Find.Maps)
-                foreach (Building b in map.listerBuildings.allBuildingsColonist)
-                    if (b is Building_ResearchBench bench && project.CanBeResearchedAt(bench, true)) return true;
-            return false;
-        }
 
         /// <summary>What a bench needs for this project: the bench itself and its facilities, as labels.</summary>
         public static string Needs(ResearchProjectDef project)
@@ -118,45 +107,48 @@ namespace EGR
         {
             try
             {
-                if (!EsrMod.Settings.Active || knowledgeAmount <= 0f) return;
+                if (!EgrMod.Settings.Active || knowledgeAmount <= 0f) return;
 
-                float left = knowledgeAmount * EsrMod.Settings.rate;
+                float left = knowledgeAmount * EgrMod.Settings.rate;
                 float used = 0f;
                 ResearchProjectDef blocked = null;
                 bool noBench = false;
                 ResearchManager research = Find.ResearchManager;
 
-                // Points past a project's cost carry into the next queued project.
+                // Points past a project's cost go to the next one. The game has no research queue, so that takes a mod that adds one.
                 for (int i = 0; i < MaxProjects && left >= 0.01f; i++)
                 {
                     ResearchProjectDef project = research.GetProject();
                     if (project == null) break;
+                    // The research tab lets you pick a project that needs a facility you don't have, so check the benches too.
+                    if (!project.PlayerHasAnyAppropriateResearchBench) { blocked = project; noBench = true; break; }
                     if (!project.CanStartNow) { blocked = project; break; }
-                    if (!StudyResearch.ResearchableAtABench(project)) { blocked = project; noBench = true; break; }
 
+                    // Like at a bench, a project above the colony's tech level takes more points than its cost.
+                    float factor = project.CostFactor(Faction.OfPlayer.def.techLevel);
                     float before = research.GetProgress(project);
-                    research.AddProgress(project, left, studier);
-                    float gained = research.GetProgress(project) - before;
-                    if (gained <= 0f) { blocked = project; break; } // another mod refused it
+                    float gained = Mathf.Min(left, (project.Cost - before) * factor);
+                    research.AddProgress(project, left / factor, studier);
+                    if (research.GetProgress(project) == before) { blocked = project; break; } // another mod refused it
                     used += gained;
                     left -= gained;
                 }
 
                 Thing shown = studiedThing.Map != null ? studiedThing : studiedThing.ParentHolder as Thing;
-                if (used >= 0.5f && shown?.Map != null)
+                if (used >= 0.05f && shown?.Map != null)
                 {
                     // Vanilla's knowledge mote starts at DrawPos; start ours above it so they don't overlap.
-                    MoteMaker.ThrowText(shown.DrawPos + new Vector3(0f, 0f, 0.55f), shown.Map, "EGR_Mote".Translate(used.ToString("0")), StudyResearch.MoteColor, 3f);
+                    MoteMaker.ThrowText(shown.DrawPos + new Vector3(0f, 0f, 0.55f), shown.Map, "EGR_Mote".Translate(StudyResearch.Show(used)), StudyResearch.MoteColor, 3f);
                 }
-                if (left >= 0.5f && EsrMod.Settings.warnUnused) ReportUnused(left, blocked, noBench, studiedThing, shown);
+                if (used <= 0f && left >= 0.05f && EgrMod.Settings.warnUnused) ReportUnused(blocked, noBench, studiedThing, shown);
             }
             catch (Exception e)
             {
-                Log.ErrorOnce("[Entities Give Research] " + e, 0x45535231);
+                Log.ErrorOnce("[Entities Give Research] " + e, 0x45475231);
             }
         }
 
-        static void ReportUnused(float points, ResearchProjectDef blocked, bool noBench, Thing studied, Thing shown)
+        static void ReportUnused(ResearchProjectDef blocked, bool noBench, Thing studied, Thing shown)
         {
             int now = Find.TickManager.TicksGame;
             if (now - lastUnusedLetterTick < UnusedLetterInterval && now >= lastUnusedLetterTick) return;
@@ -164,7 +156,7 @@ namespace EGR
             string reason = blocked == null ? "EGR_NoProject".Translate()
                 : noBench ? "EGR_NoBench".Translate(blocked.LabelCap, StudyResearch.Needs(blocked))
                 : "EGR_CantResearch".Translate(blocked.LabelCap);
-            string text = "EGR_UnusedText".Translate(points.ToString("0"), studied.LabelShort, reason);
+            string text = "EGR_UnusedText".Translate(studied.LabelShort, reason);
             Find.LetterStack.ReceiveLetter("EGR_UnusedLabel".Translate(), text, LetterDefOf.NegativeEvent, shown != null ? new LookTargets(shown) : LookTargets.Invalid);
         }
     }
@@ -177,14 +169,14 @@ namespace EGR
         {
             try
             {
-                if (__result.NullOrEmpty() || !EsrMod.Settings.Active) return;
+                if (__result.NullOrEmpty() || !EgrMod.Settings.Active) return;
                 CompStudiable comp = thing.TryGetComp<CompStudiable>();
                 if (!StudyResearch.GivesKnowledge(comp)) return;
-                __result += "\n" + "EGR_Inspect".Translate(StudyResearch.PointsPerSession(comp).ToString("0"));
+                __result += "\n" + "EGR_Inspect".Translate(StudyResearch.Show(StudyResearch.PointsPerSession(comp)));
             }
             catch (Exception e)
             {
-                Log.ErrorOnce("[Entities Give Research] " + e, 0x45535232);
+                Log.ErrorOnce("[Entities Give Research] " + e, 0x45475232);
             }
         }
     }
@@ -202,11 +194,11 @@ namespace EGR
                 if (entry.LabelCap == knowledgeLabel) knowledgeShown = true;
                 yield return entry;
             }
-            if (knowledgeShown && EsrMod.Settings.Active && StudyResearch.GivesKnowledge(__instance))
+            if (knowledgeShown && EgrMod.Settings.Active && StudyResearch.GivesKnowledge(__instance))
             {
                 yield return new StatDrawEntry(StatCategoryDefOf.Containment, "EGR_Stat".Translate(),
-                    "EGR_StatValue".Translate(StudyResearch.PointsPerSession(__instance).ToString("0")),
-                    "EGR_StatDesc".Translate(EsrMod.Settings.rate.ToString("0.#")), 2549, overridesHideStats: true);
+                    "EGR_StatValue".Translate(StudyResearch.Show(StudyResearch.PointsPerSession(__instance))),
+                    "EGR_StatDesc".Translate(EgrMod.Settings.rate.ToString("0.#")), 2549, overridesHideStats: true);
             }
         }
     }

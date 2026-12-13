@@ -1,13 +1,16 @@
 # Developing
 
+You need the .NET 8 SDK, RimWorld 1.6 with Anomaly, and Harmony (from the Workshop, or in `Mods\Harmony`). It won't build against 1.7. In Steam you can go back to 1.6 under RimWorld > Properties > Betas > `version-1.6`.
+
+Then run this in the repo's folder, with the path to your own RimWorld 1.6:
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\build.ps1          # build to 1.6\Assemblies
-powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Deploy  # also link into the game's Mods folder
+powershell -ExecutionPolicy Bypass -File tools\build.ps1 -RimWorldDir "C:\Program Files (x86)\Steam\steamapps\common\RimWorld"
 ```
 
-Needs the .NET 8 SDK. References the game and Harmony in place.
+The DLL it builds works on 1.7 too. To try it in the game, link or copy this repo into the game's `Mods` folder.
 
-| File | Holds |
+| File | What's in it |
 |---|---|
-| `Source/Mod.cs` | Settings; Harmony postfixes on `StudyManager.StudyAnomaly` (every study's knowledge passes there), `CompStudiable.GetInspectStringExtraFor` (inspect line) and `CompStudiable.SpecialDisplayStats` (info card) |
-| `Languages/English/Keyed` | Texts |
+| `Source/Mod.cs` | The settings, and the Harmony patches that add the points and show them |
+| `Languages/English/Keyed` | All the text shown in the game |
