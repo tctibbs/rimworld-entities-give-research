@@ -4,7 +4,7 @@
 
 While your colonists are studying entities, they're not at the research bench. With this mod, every study also adds points to the project you're researching. You still get the same Anomaly knowledge.
 
-![Lynn leaves the research bench to study a sightstealer, and the hospital bed project finishes](docs/media/hero.gif)
+![Lynn leaves the research bench to study a sightstealer, and the research project still gets finished](docs/media/hero.gif)
 
 ## Features
 
