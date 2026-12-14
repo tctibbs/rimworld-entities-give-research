@@ -4,7 +4,7 @@
 
 While your colonists are studying entities, they're not at the research bench. With this mod, every study also adds points to the project you're researching. You still get the same Anomaly knowledge.
 
-![Lynn studies a sightstealer on a holding platform, and Research +4 pops up](docs/media/hero.gif)
+![A colonist studies an entity on a holding platform, and Research +4 pops up](docs/media/hero.gif)
 
 ## Features
 
