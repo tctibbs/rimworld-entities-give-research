@@ -58,6 +58,13 @@ namespace EntitiesGiveResearch
             l.CheckboxLabeled("EGR_WarnUnused".Translate(), ref Settings.warnUnused, "EGR_WarnUnusedTip".Translate());
             l.End();
         }
+
+        // A field left empty keeps the old rate, so show that again next time.
+        public override void WriteSettings()
+        {
+            base.WriteSettings();
+            rateBuffer = null;
+        }
     }
 
     static class StudyResearch
