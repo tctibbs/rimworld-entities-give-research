@@ -2,6 +2,8 @@
 
 **Studying Anomaly entities also moves your research forward.**
 
+[Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855921281)
+
 While your colonists are studying entities, they're not at the research bench. With this mod, every study also adds points to the project you're researching. You still get the same Anomaly knowledge.
 
 ![A colonist studies an entity on a holding platform, and Research +4 pops up](docs/media/hero.gif)
